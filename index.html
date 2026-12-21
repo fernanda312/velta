@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTA — Centro de Negócios</title>
+<meta name="description" content="VELTA — centro de negócios com escritórios, salas de reunião e espaços de trabalho pensados para a sua empresa crescer.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#070b20;--mut:#6b7086;--line:#dfe1ea;--gold:#c8a15a;--bg:#fff;--soft:#f4f5f9}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:22px;font-weight:700;letter-spacing:.42em}
+.logo small{display:block;font-size:8px;letter-spacing:.34em;font-weight:400;color:var(--mut);margin-top:2px}
+nav.desk{display:none;gap:28px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+nav.desk a:hover{color:var(--gold)}
+.hbtns{display:flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.burger{width:34px;height:14px;position:relative}
+.burger span{position:absolute;left:0;right:0;height:2px;background:var(--ink)}
+.burger span:first-child{top:2px}.burger span:last-child{bottom:2px}
+.menu{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:60;padding:90px 24px;display:none}
+.menu.open{display:block}
+.menu a{display:block;font-size:30px;text-transform:uppercase;letter-spacing:.06em;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.menu .x{position:absolute;top:18px;right:22px;font-size:26px}
+.hero{padding-top:64px}
+.hero-top{padding:56px 0 30px}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1{font-size:clamp(42px,11vw,104px);line-height:.98;font-weight:400;letter-spacing:-.02em;text-transform:uppercase}
+.hero p{max-width:560px;color:var(--mut);font-size:17px;line-height:1.65;margin:24px 0 30px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:16px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--ink)}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.classa{position:absolute;right:18px;bottom:18px;background:#fff;padding:16px 20px;text-align:center}
+.classa b{display:block;font-size:34px;font-weight:400}
+.classa span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+section{padding:84px 0}
+.sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:40px}
+.num{font-size:13px;color:var(--gold);letter-spacing:.2em;padding-top:10px}
+h2{font-size:clamp(30px,7vw,58px);font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em}
+.lead{color:var(--mut);font-size:16px;line-height:1.7;max-width:640px;margin-top:16px}
+.grid2{display:grid;gap:22px}
+.card{background:var(--soft)}
+.card img{width:100%;height:280px;object-fit:cover}
+.card .in{padding:24px}
+.card h3{font-size:19px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:10px}
+.card p{color:var(--mut);line-height:1.65;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{min-width:0;padding:26px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(30px,8vw,54px);font-weight:400}
+.stat span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.dark{background:var(--ink);color:#fff}
+.dark .lead,.dark .card p{color:#b9bccd}
+.dark .card{background:#101736}
+.spaces{display:grid;gap:22px}
+.space{border:1px solid var(--line);background:#fff}
+.space img{width:100%;height:260px;object-fit:cover}
+.space .in{padding:24px}
+.space h3{font-size:21px;text-transform:uppercase;font-weight:500;letter-spacing:.04em}
+.space .meta{color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 14px}
+.space p{color:var(--mut);line-height:1.65;font-size:15px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.price b{font-size:20px;font-weight:500}
+.price span{font-size:11px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{border:1px solid var(--line);padding:10px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.feat{display:grid;gap:0;border-top:1px solid var(--line)}
+.feat div{display:flex;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.feat b{font-size:13px;color:var(--gold);letter-spacing:.2em}
+.feat h3{font-size:17px;text-transform:uppercase;font-weight:500;letter-spacing:.05em}
+.feat p{color:var(--mut);font-size:15px;line-height:1.6;margin-top:5px}
+.bigimg{width:100%;height:min(70vh,620px);object-fit:cover}
+footer{background:var(--ink);color:#fff;padding:70px 0 34px}
+footer .flogo{font-size:clamp(44px,13vw,130px);letter-spacing:.22em;overflow:hidden;font-weight:700;line-height:1}
+.fgrid{display:grid;gap:30px;margin:44px 0}
+.fgrid h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.fgrid a,.fgrid p{display:block;color:#c6c9da;line-height:1.9;font-size:15px}
+.copy{border-top:1px solid rgba(255,255,255,.16);padding-top:22px;color:#8b90a8;font-size:13px;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(7,11,32,.66);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:28px 24px 34px}
+.sheet h3{font-size:24px;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.sheet p{color:var(--mut);line-height:1.6;margin-bottom:18px}
+.sheet label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:16px 0 7px}
+.sheet input,.sheet select,.sheet textarea{width:100%;border:1px solid var(--line);padding:14px;font:inherit;background:#fff}
+.sheet .btn{width:100%;margin-top:22px;text-align:center}
+.sheet .x{float:right;font-size:24px}
+.msg{margin-top:16px;padding:14px;background:var(--soft);display:none;line-height:1.6}
+.chatbtn{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--ink);color:#fff;border-radius:999px;padding:15px 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 12px 30px rgba(7,11,32,.3)}
+.chatbox{position:fixed;right:14px;bottom:78px;z-index:70;width:min(360px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(7,11,32,.25);display:none}
+.chatbox.open{display:block}
+.chatbox .ch{background:var(--ink);color:#fff;padding:16px 18px;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.chatlog{height:250px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:85%;padding:11px 14px;background:var(--soft);line-height:1.5;font-size:14px}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff}
+.chatform{display:flex;border-top:1px solid var(--line)}
+.chatform input{flex:1;border:0;padding:15px;font:inherit}
+.chatform button{padding:0 18px;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+@media(min-width:820px){
+ nav.desk{display:flex}.burger{display:none}
+ .grid2{grid-template-columns:1fr 1fr}.spaces{grid-template-columns:repeat(3,1fr)}
+ .fgrid{grid-template-columns:repeat(4,1fr)}
+ .modal{align-items:center}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+ <a class="logo" href="#top"><span data-c="marca">VELTA</span><small>Centro de Negócios</small></a>
+ <nav class="desk">
+  <a href="#localizacao">Localização</a><a href="#arquitetura">Arquitetura</a><a href="#espacos">Espaços</a><a href="#tecnologia">Tecnologia</a><a href="#infra">Infraestrutura</a>
+ </nav>
+ <div class="hbtns"><a href="#contacto">Contacte-nos</a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button></div>
+</div></header>
+
+<div class="menu" id="menu"><button class="x" id="menuX">×</button>
+ <a href="#localizacao">Localização</a><a href="#arquitetura">Arquitetura</a><a href="#lobby">Lobby</a><a href="#espacos">Espaços</a><a href="#tecnologia">Tecnologia</a><a href="#infra">Infraestrutura</a><a href="#contacto">Contacto</a>
+</div>
+
+<main id="top">
+ <div class="hero wrap">
+  <div class="hero-top">
+   <div class="eyebrow" data-c="heroEyebrow">Centro de negócios</div>
+   <h1 data-c="heroTitulo">Onde o futuro ganha impulso</h1>
+   <p data-c="heroTexto">Um centro de negócios com formas arrojadas, tecnologia atual e espaços pensados para trabalhar bem, receber clientes e fazer a sua empresa crescer.</p>
+   <a class="btn" href="#espacos">Ver espaços</a>
+   <a class="btn ghost" href="#contacto">Pedir visita</a>
+  </div>
+  <div class="hero-img"><img id="heroImg" src="assets/hero-edificio.webp" alt="Edifício do centro de negócios">
+   <div class="classa"><span>Classe</span><b>A</b></div>
+  </div>
+ </div>
+
+ <section id="ideia"><div class="wrap">
+  <div class="sec-head"><div class="num">01</div><div><h2 data-c="ideiaTitulo">Ideias impressionantes. Inspiração ousada.</h2>
+  <p class="lead" data-c="ideiaTexto">Como uma obra de arte, este centro de negócios chama a atenção e transforma a paisagem à volta. Um ponto de partida para projetos ambiciosos, com uma abordagem diferente, formas arrojadas e funcionalidade pensada para o dia a dia.</p></div></div>
+  <div class="grid2">
+   <div class="card"><img data-img="edificio" src="assets/edificio.webp" alt="Edifício"><div class="in"><h3>Trabalhar com presença</h3><p>Escritórios, salas de reunião e espaços comuns num só lugar, para a sua equipa e para os seus clientes.</p></div></div>
+   <div class="card"><img data-img="edificioNoite" src="assets/edificio-noite.webp" alt="Edifício à noite"><div class="in"><h3>Imagem que fica</h3><p>Iluminação arquitetónica e uma fachada marcante, para a sua empresa ser vista e lembrada.</p></div></div>
+  </div>
+ </div></section>
+
+ <section id="localizacao" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-head"><div class="num">02</div><div><h2>Localização</h2>
+  <p class="lead" data-c="locTexto">O endereço do sucesso do seu negócio: perto de vias principais, de serviços e de tudo o que a sua equipa precisa, sem perder tempo no caminho.</p></div></div>
+  <div class="stats">
+   <div class="stat"><b data-c="stat1n">8</b><span data-c="stat1t">minutos de autocarro</span></div>
+   <div class="stat"><b data-c="stat2n">5</b><span data-c="stat2t">minutos de carro ao aeroporto</span></div>
+   <div class="stat"><b data-c="stat3n">18</b><span data-c="stat3t">minutos de carro à via rápida</span></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <div class="card"><img data-img="localizacao" src="assets/localizacao.webp" alt="Localização"><div class="in"><h3>Perto de tudo</h3><p>Chegue depressa ao trabalho, às reuniões e aos clientes, de carro ou de transporte.</p></div></div>
+   <div class="card"><img data-img="parque" src="assets/parque.webp" alt="Entorno"><div class="in"><h3>Entorno vivo</h3><p>Espaços verdes, cafés e serviços à volta, para pausas boas e dias mais leves.</p></div></div>
+  </div>
+ </div></section>
+
+ <section id="arquitetura"><div class="wrap">
+  <div class="sec-head"><div class="num">03</div><div><h2>Arquitetura</h2>
+  <p class="lead" data-c="arqTexto">A arquitetura das grandes aspirações. Linhas que sobem, vidro que deixa entrar a luz e detalhes que fazem o edifício ser reconhecido de longe.</p></div></div>
+  <img class="bigimg" data-img="arquitetura" src="assets/arquitetura.webp" alt="Arquitetura do edifício">
+  <div class="feat" style="margin-top:34px">
+   <div><b>—</b><div><h3>Formas que sobem</h3><p>Lamelas verticais que reforçam o movimento para cima e dão ritmo à fachada.</p></div></div>
+   <div><b>—</b><div><h3>Leveza no piso térreo</h3><p>Vidro nos pisos baixos para uma sensação de abertura e transparência.</p></div></div>
+   <div><b>—</b><div><h3>Luz com conforto</h3><p>Vidro com proteção solar para luz natural sem calor excessivo nos escritórios.</p></div></div>
+   <div><b>—</b><div><h3>Presença à noite</h3><p>Iluminação arquitetónica que mostra o caráter do edifício depois do pôr do sol.</p></div></div>
+  </div>
+ </div></section>
+
+ <section id="lobby" class="dark"><div class="wrap">
+  <div class="sec-head"><div class="num">04</div><div><h2>Lobby</h2>
+  <p class="lead" data-c="lobbyTexto">Um lobby ao seu estilo, com ambiente de crescimento: entradas independentes, áreas de espera espaçosas e interiores minimalistas que recebem bem quem chega.</p></div></div>
+  <div class="grid2">
+   <div class="card"><img data-img="lobby" src="assets/lobby.webp" alt="Lobby"><div class="in"><h3>Receber bem</h3><p>Primeira impressão cuidada para clientes, parceiros e visitas.</p></div></div>
+   <div class="card"><img data-img="lobby2" src="assets/lobby2.webp" alt="Área de espera"><div class="in"><h3>Esperar com conforto</h3><p>Áreas de espera amplas, luz natural e mobiliário de autor.</p></div></div>
+  </div>
+  <div class="stats" style="margin-top:26px;border-color:rgba(255,255,255,.2)">
+   <div class="stat" style="border-color:rgba(255,255,255,.2)"><b data-c="lobby1n">4</b><span>entradas independentes</span></div>
+   <div class="stat" style="border-color:rgba(255,255,255,.2)"><b data-c="lobby2n">12</b><span>metros de pé-direito</span></div>
+   <div class="stat" style="border-color:rgba(255,255,255,.2)"><b data-c="lobby3n">16</b><span>elevadores</span></div>
+  </div>
+ </div></section>
+
+ <section id="espacos"><div class="wrap">
+  <div class="sec-head"><div class="num">05</div><div><h2>Espaços</h2>
+  <p class="lead">Espaços adaptáveis para cada fase da sua empresa. Escolha, peça visita ou reserve já — os valores são editáveis no painel.</p></div></div>
+  <div class="filters" id="filters"></div>
+  <div class="spaces" id="spaces"></div>
+ </div></section>
+
+ <section id="tecnologia" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-head"><div class="num">06</div><div><h2>Tecnologia</h2>
+  <p class="lead" data-c="tecTexto">Inovação em ação: sistemas automatizados, climatização eficiente e segurança a toda a hora, para trabalhar sem interrupções.</p></div></div>
+  <div class="grid2">
+   <div class="card"><img data-img="tecnologia" src="assets/tecnologia.webp" alt="Tecnologia"><div class="in"><h3>Conforto automático</h3><p>Ar condicionado, ventilação e controlo de clima em cada sala.</p></div></div>
+   <div class="card"><img data-img="infra" src="assets/infra.webp" alt="Infraestrutura"><div class="in"><h3>Segurança 24/7</h3><p>Vigilância, controlo de acessos e estacionamento inteligente.</p></div></div>
+  </div>
+  <div class="feat" style="margin-top:30px;background:#fff;padding:0 18px">
+   <div><b>—</b><div><h3>Iluminação LED</h3><p>Consumo eficiente em todo o edifício.</p></div></div>
+   <div><b>—</b><div><h3>Internet rápida e Wi-Fi</h3><p>Sinal forte e fiável em todos os pisos.</p></div></div>
+   <div><b>—</b><div><h3>Elevadores rápidos</h3><p>Do estacionamento ao seu piso em segundos.</p></div></div>
+  </div>
+ </div></section>
+
+ <section id="infra"><div class="wrap">
+  <div class="sec-head"><div class="num">07</div><div><h2>Infraestrutura</h2>
+  <p class="lead">Território de conquistas: mais do que um centro de negócios, um ecossistema completo à volta do seu trabalho.</p></div></div>
+  <div class="grid2">
+   <div class="card"><img data-img="restaurante" src="assets/restaurante.webp" alt="Restaurante"><div class="in"><h3>Restaurantes e cafés</h3><p>Almoços de trabalho e pausas sem sair do edifício.</p></div></div>
+   <div class="card"><img data-img="fitness" src="assets/fitness.webp" alt="Fitness"><div class="in"><h3>Fitness e bem-estar</h3><p>Treino e cuidado pessoal a poucos passos do escritório.</p></div></div>
+   <div class="card"><img data-img="cafe" src="assets/cafe.webp" alt="Café"><div class="in"><h3>Comércio e serviços</h3><p>Lojas e serviços do dia a dia no mesmo lugar.</p></div></div>
+   <div class="card"><img data-img="patio" src="assets/patio.webp" alt="Pátio interior"><div class="in"><h3>Pátio interior</h3><p>Mesas, tomadas e Wi-Fi para trabalhar ou conviver ao ar livre.</p></div></div>
+  </div>
+ </div></section>
+
+ <section id="contacto" class="dark"><div class="wrap">
+  <div class="sec-head"><div class="num">08</div><div><h2>Contacto</h2>
+  <p class="lead" data-c="contactoTexto">Aberto todos os dias. Fale connosco para visitar, pedir proposta ou reservar o seu espaço.</p></div></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+   <button class="btn" style="background:#fff;color:var(--ink);border-color:#fff" onclick="openForm('visita')">Pedir visita</button>
+   <button class="btn ghost" style="color:#fff;border-color:#fff" onclick="openForm('proposta')">Pedir proposta</button>
+   <a class="btn ghost" id="waBtn" style="color:#fff;border-color:#fff" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="flogo" data-c="marca">VELTA</div>
+ <div class="fgrid">
+  <div><h4>Centro</h4><a href="#localizacao">Localização</a><a href="#arquitetura">Arquitetura</a><a href="#espacos">Espaços</a><a href="#infra">Infraestrutura</a></div>
+  <div><h4>Horário</h4><p data-c="horario">Aberto todos os dias, 09:00 – 21:00</p></div>
+  <div><h4>Contacto</h4><p id="footWa"></p><button onclick="openForm('visita')" style="color:#c6c9da;text-align:left">Pedir visita</button></div>
+  <div><h4>Legal</h4><button onclick="openLegal()" style="color:#c6c9da;text-align:left">Política de privacidade</button></div>
+ </div>
+ <div class="copy">© <span id="ano"></span> <span data-c="marca">VELTA</span>. As informações deste site são apresentadas para fins informativos e podem ser atualizadas pelo proprietário no painel de administração.</div>
+</div></footer>
+
+<div class="modal" id="modal"><div class="sheet">
+ <button class="x" onclick="closeModal()">×</button>
+ <h3 id="mTitle">Pedir visita</h3><p id="mText"></p>
+ <form id="mForm">
+  <label>Nome</label><input name="nome" required>
+  <label>Telefone / WhatsApp</label><input name="telefone" required inputmode="tel">
+  <div id="payFields" style="display:none">
+   <label>Forma de pagamento</label>
+   <select name="forma"><option value="site">Pagamento no site (M-Pesa)</option><option value="entrega">Pagar na visita</option><option value="reservar">Reservar e confirmar</option></select>
+  </div>
+  <label>Mensagem</label><textarea name="mensagem" rows="3"></textarea>
+  <button class="btn" type="submit" id="mSubmit">Enviar pedido</button>
+  <div class="msg" id="mMsg"></div>
+ </form>
+</div></div>
+
+<div class="modal" id="legal"><div class="sheet">
+ <button class="x" onclick="document.getElementById('legal').classList.remove('open')">×</button>
+ <h3>Política de privacidade</h3>
+ <p>Os dados que enviar nos formulários e no chat são usados apenas para responder ao seu pedido e gerir reservas. Pode pedir a correção ou remoção dos seus dados a qualquer momento pelo contacto do site.</p>
+</div></div>
+
+<button class="chatbtn" id="chatBtn">Chat</button>
+<div class="chatbox" id="chatBox">
+ <div class="ch">Fale connosco</div>
+ <div class="chatlog" id="chatLog"></div>
+ <form class="chatform" id="chatForm"><input id="chatInput" placeholder="Escreva a sua mensagem" autocomplete="off"><button>Enviar</button></form>
+</div>
+
+<script>
+const DEF={
+ marca:"VELTA",whatsapp:"258840000000",
+ heroEyebrow:"Centro de negócios",heroTitulo:"Onde o futuro ganha impulso",
+ heroTexto:"Um centro de negócios com formas arrojadas, tecnologia atual e espaços pensados para trabalhar bem, receber clientes e fazer a sua empresa crescer.",
+ ideiaTitulo:"Ideias impressionantes. Inspiração ousada.",
+ ideiaTexto:"Como uma obra de arte, este centro de negócios chama a atenção e transforma a paisagem à volta. Um ponto de partida para projetos ambiciosos, com uma abordagem diferente, formas arrojadas e funcionalidade pensada para o dia a dia.",
+ locTexto:"O endereço do sucesso do seu negócio: perto de vias principais, de serviços e de tudo o que a sua equipa precisa, sem perder tempo no caminho.",
+ stat1n:"8",stat1t:"minutos de autocarro",stat2n:"5",stat2t:"minutos de carro ao aeroporto",stat3n:"18",stat3t:"minutos de carro à via rápida",
+ arqTexto:"A arquitetura das grandes aspirações. Linhas que sobem, vidro que deixa entrar a luz e detalhes que fazem o edifício ser reconhecido de longe.",
+ lobbyTexto:"Um lobby ao seu estilo, com ambiente de crescimento: entradas independentes, áreas de espera espaçosas e interiores minimalistas que recebem bem quem chega.",
+ lobby1n:"4",lobby2n:"12",lobby3n:"16",
+ tecTexto:"Inovação em ação: sistemas automatizados, climatização eficiente e segurança a toda a hora, para trabalhar sem interrupções.",
+ contactoTexto:"Aberto todos os dias. Fale connosco para visitar, pedir proposta ou reservar o seu espaço.",
+ horario:"Aberto todos os dias, 09:00 – 21:00",
+ imagens:{hero:"assets/hero-edificio.webp",edificio:"assets/edificio.webp",edificioNoite:"assets/edificio-noite.webp",localizacao:"assets/localizacao.webp",parque:"assets/parque.webp",arquitetura:"assets/arquitetura.webp",lobby:"assets/lobby.webp",lobby2:"assets/lobby2.webp",tecnologia:"assets/tecnologia.webp",infra:"assets/infra.webp",restaurante:"assets/restaurante.webp",fitness:"assets/fitness.webp",cafe:"assets/cafe.webp",patio:"assets/patio.webp"},
+ espacos:[
+  {id:1,nome:"Escritório Flex",cat:"Escritórios",meta:"40 m² · até 6 pessoas",desc:"Escritório pronto a usar, com luz natural, climatização e acesso aos espaços comuns.",preco:45000,unidade:"MT/mês",img:"assets/escritorio.webp"},
+  {id:2,nome:"Escritório Executivo",cat:"Escritórios",meta:"85 m² · até 12 pessoas",desc:"Espaço amplo com sala de reuniões própria e vista aberta, para equipas em crescimento.",preco:85000,unidade:"MT/mês",img:"assets/escritorio2.webp"},
+  {id:3,nome:"Sala de Reuniões",cat:"Reuniões",meta:"Até 14 pessoas · por hora",desc:"Sala equipada para reuniões, apresentações e formações, com ecrã e Wi-Fi rápido.",preco:2500,unidade:"MT/hora",img:"assets/reunioes.webp"},
+  {id:4,nome:"Posto de Trabalho",cat:"Cowork",meta:"Mesa dedicada · 24/7",desc:"A sua mesa fixa num espaço partilhado, com cacifo, café e salas de reunião incluídas.",preco:12000,unidade:"MT/mês",img:"assets/fachada.webp"},
+  {id:5,nome:"Escritório Virtual",cat:"Cowork",meta:"Morada comercial",desc:"Morada de prestígio para a sua empresa, receção de correspondência e horas de sala incluídas.",preco:5000,unidade:"MT/mês",img:"assets/entorno.webp"},
+  {id:6,nome:"Loja / Showroom",cat:"Comércio",meta:"60 m² · piso térreo",desc:"Espaço comercial no piso térreo, com montra de vidro e grande passagem de pessoas.",preco:65000,unidade:"MT/mês",img:"assets/arquitetura2.webp"}
+ ]
+};
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+const C=Object.assign({},DEF,load("velta_content",{}));
+C.imagens=Object.assign({},DEF.imagens,C.imagens||{});
+if(!Array.isArray(C.espacos)||!C.espacos.length)C.espacos=DEF.espacos;
+document.querySelectorAll("[data-c]").forEach(el=>{const k=el.dataset.c;if(C[k])el.textContent=C[k]});
+document.querySelectorAll("[data-img]").forEach(el=>{const k=el.dataset.img;if(C.imagens[k])el.src=C.imagens[k]});
+if(C.imagens.hero)document.getElementById("heroImg").src=C.imagens.hero;
+document.title=C.marca+" — Centro de Negócios";
+const waNum=String(C.whatsapp||"").replace(/\D/g,"");
+document.getElementById("waBtn").href="https://wa.me/"+waNum;
+document.getElementById("footWa").textContent="WhatsApp: "+waNum;
+document.getElementById("ano").textContent=new Date().getFullYear();
+
+const cats=["Todos",...new Set(C.espacos.map(e=>e.cat))];
+let cat="Todos";
+const filters=document.getElementById("filters"),spaces=document.getElementById("spaces");
+function fmt(n){return Number(n||0).toLocaleString("pt-PT").replace(/,/g," ")}
+function renderFilters(){filters.innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cat=c;renderFilters();renderSpaces()}
+function renderSpaces(){
+ const list=C.espacos.filter(e=>cat==="Todos"||e.cat===cat);
+ spaces.innerHTML=list.map(e=>`<article class="space"><img src="${e.img}" alt="${e.nome}"><div class="in">
+  <h3>${e.nome}</h3><div class="meta">${e.cat} · ${e.meta}</div><p>${e.desc}</p>
+  <div class="price"><div><b>${fmt(e.preco)} MT</b><br><span>${e.unidade.replace("MT/","por ")}</span></div>
+  <button class="btn" onclick="openForm('reserva',${e.id})">Reservar</button></div></div></article>`).join("");
+}
+renderFilters();renderSpaces();
+
+const menu=document.getElementById("menu");
+document.getElementById("burger").onclick=()=>menu.classList.add("open");
+document.getElementById("menuX").onclick=()=>menu.classList.remove("open");
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
+
+let formTipo="visita",formEspaco=null;
+function openForm(tipo,id){
+ formTipo=tipo;formEspaco=C.espacos.find(e=>e.id===id)||null;
+ const t=document.getElementById("mTitle"),x=document.getElementById("mText");
+ document.getElementById("payFields").style.display=tipo==="reserva"?"block":"none";
+ if(tipo==="reserva"&&formEspaco){t.textContent="Reservar — "+formEspaco.nome;x.textContent=fmt(formEspaco.preco)+" "+formEspaco.unidade+". Preencha e confirmamos consigo."}
+ else if(tipo==="proposta"){t.textContent="Pedir proposta";x.textContent="Diga-nos o que procura e enviamos uma proposta à medida."}
+ else{t.textContent="Pedir visita";x.textContent="Escolha o melhor dia na mensagem e confirmamos a visita."}
+ document.getElementById("mMsg").style.display="none";
+ document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function openLegal(){document.getElementById("legal").classList.add("open")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+
+function savePedido(p){
+ const pedidos=load("velta_pedidos",[]);pedidos.unshift(p);localStorage.setItem("velta_pedidos",JSON.stringify(pedidos));
+ const clientes=load("velta_clientes",[]);
+ if(!clientes.some(c=>c.telefone===p.telefone)){clientes.unshift({nome:p.nome,telefone:p.telefone,criado:new Date().toISOString()});localStorage.setItem("velta_clientes",JSON.stringify(clientes))}
+}
+document.getElementById("mForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),msg=document.getElementById("mMsg");
+ const pedido={id:Date.now(),tipo:formTipo,espaco:formEspaco?formEspaco.nome:"",nome:f.get("nome"),telefone:f.get("telefone"),mensagem:f.get("mensagem")||"",forma:f.get("forma")||"",valor:formEspaco?formEspaco.preco:0,estado:"Novo",criado:new Date().toISOString()};
+ savePedido(pedido);
+ msg.style.display="block";
+ if(formTipo==="reserva"&&pedido.forma==="site"&&formEspaco){
+  msg.textContent="A preparar o pagamento M-Pesa…";
+  try{
+   const r=await fetch("/api/checkout-stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pedido.telefone,amount:formEspaco.preco,description:"Reserva "+formEspaco.nome+" — "+C.marca})});
+   const j=await r.json().catch(()=>({}));
+   msg.textContent=j.message||"Pedido guardado. Confirmamos consigo pelo telefone.";
+  }catch(err){msg.textContent="Pedido guardado. O pagamento no site ainda não está ligado neste servidor — confirmamos consigo pelo telefone."}
+ }else{
+  msg.textContent="Pedido recebido. Obrigado, "+pedido.nome+". Vamos confirmar pelo telefone "+pedido.telefone+".";
+ }
+ e.target.reset();
+});
+
+const chatBox=document.getElementById("chatBox"),chatLog=document.getElementById("chatLog");
+function renderChat(){
+ const msgs=load("velta_chat",[]);
+ chatLog.innerHTML=msgs.length?msgs.map(m=>`<div class="bub ${m.de==='cliente'?'me':''}">${m.texto}</div>`).join(""):'<div class="bub">Olá. Como podemos ajudar?</div>';
+ chatLog.scrollTop=chatLog.scrollHeight;
+}
+document.getElementById("chatBtn").onclick=()=>{chatBox.classList.toggle("open");renderChat()};
+document.getElementById("chatForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const inp=document.getElementById("chatInput"),texto=inp.value.trim();if(!texto)return;
+ const msgs=load("velta_chat",[]);msgs.push({de:"cliente",nome:"Visitante",texto,lida:false,criado:new Date().toISOString()});
+ localStorage.setItem("velta_chat",JSON.stringify(msgs));inp.value="";renderChat();
+});
+</script>
+</body>
+</html>
